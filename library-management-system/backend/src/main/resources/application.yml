@@ -1,0 +1,77 @@
+# 高校图书馆借阅管理系统配置文件
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: library-management-system
+  
+  # 数据库配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/library_management?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowMultiQueries=true
+    username: root
+    password: 123456
+    
+  # Redis配置
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: 
+      timeout: 5000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+
+# MyBatis Plus配置
+mybatis-plus:
+  mapper-locations: classpath*:mapper/*.xml
+  type-aliases-package: com.library.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    call-setters-on-nulls: true
+    jdbc-type-for-null: 'null'
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# 日志配置
+logging:
+  level:
+    com.library: debug
+    org.springframework.security: debug
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/library-management.log
+
+# JWT配置
+jwt:
+  secret: library-management-system-secret-key-2025-for-university-library-book-borrowing-management-system-very-long-secure-key-123456789
+  expiration: 86400000 # 24小时
+  refresh-expiration: 604800000 # 7天
+
+# 系统配置
+system:
+  # 借阅规则配置
+  borrow:
+    max-books: 5 # 最大借阅数量
+    max-days: 30 # 最大借阅天数
+    renew-days: 15 # 续借天数
+    fine-per-day: 1.0 # 每天罚金(元)
+  # 文件上传配置
+  upload:
+    path: uploads/
+    max-size: 10MB
+    allowed-types: jpg,jpeg,png,gif,pdf

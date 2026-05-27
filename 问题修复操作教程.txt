@@ -1,0 +1,226 @@
+========================================
+  图书借阅管理系统 - 问题修复操作教程
+========================================
+
+本次修复了以下问题：
+1. 教师端无法检索图书
+2. 借阅的图书不显示图书信息（书名、作者、封面、出版社）
+3. 教师端个人中心显示"请求的资源不存在"
+4. 教师/学生/管理员无法修改密码
+5. 图书封面无法显示
+6. 图书借阅状态显示混乱
+7. 编辑图书界面错误
+8. 逾期管理界面无法使用
+9. 新增图书管理员角色支持
+
+
+【前提条件】
+
+- 请先停止正在运行的前端和后端服务
+
+
+========================================
+步骤一：备份原文件（重要！）
+========================================
+
+在操作前，请先备份原项目文件夹，以防万一：
+1. 找到项目所在文件夹 library-management-system
+2. 复制整个文件夹，重命名为 library-management-system_备份
+3. 确认备份完成后再进行下一步
+
+
+========================================
+步骤二：解压修复文件
+========================================
+
+1. 找到 "问题修复文件.zip" 文件（与本教程在同一目录）
+2. 右键 → 解压到当前文件夹（或用解压软件打开）
+3. 解压后会出现两个文件夹：
+   - frontend（前端修复文件）
+   - backend（后端修复文件）
+
+
+========================================
+步骤三：覆盖前端文件
+========================================
+
+将解压出来的 frontend 文件夹中的所有内容，复制并覆盖到项目中的对应位置：
+
+  解压出的文件位置          →  覆盖到项目中的位置
+  ─────────────────────────────────────────────────
+  frontend\src\...          →  library-management-system\frontend\src\...
+
+具体操作：
+1. 打开解压出来的 frontend\src 文件夹
+2. 全选里面的所有文件和文件夹
+3. 复制（Ctrl+C）
+4. 打开项目中的 library-management-system\frontend\src 文件夹
+5. 粘贴（Ctrl+V）
+6. 弹出提示时选择 "替换目标中的文件"
+
+
+========================================
+步骤四：覆盖后端文件
+========================================
+
+将解压出来的 backend 文件夹中的内容，复制并覆盖到项目中对应位置：
+
+  解压出的文件位置          →  覆盖到项目中的位置
+  ─────────────────────────────────────────────────
+  backend\src\...           →  library-management-system\backend\src\...
+
+具体操作：
+1. 打开解压出来的 backend\src 文件夹
+2. 全选里面的所有文件和文件夹
+3. 复制（Ctrl+C）
+4. 打开项目中的 library-management-system\backend\src 文件夹
+5. 粘贴（Ctrl+V）
+6. 弹出提示时选择 "替换目标中的文件"
+
+
+========================================
+步骤五：重新构建前端
+========================================
+
+1. 打开命令提示符（CMD）或 PowerShell
+2. 进入前端项目目录：
+   cd library-management-system\frontend
+3. 重新构建前端：
+   npm run build
+4. 等待构建完成（大约20秒），看到 "built in xx s" 表示成功
+5. 如果是开发模式运行，执行：
+   npm run dev
+
+
+========================================
+步骤六：重新编译后端
+========================================
+
+1. 打开命令提示符（CMD）或 PowerShell或者重新启动idea
+2. 进入后端项目目录：
+   cd library-management-system\backend
+3. 重新编译后端：
+   mvnw compile
+   （或 mvn compile，取决于项目配置）
+4. 等待编译完成，看到 BUILD SUCCESS 表示成功
+5. 重新启动后端服务：
+   mvnw spring-boot:run
+   （或 java -jar target/xxx.jar）
+
+
+========================================
+步骤七：验证修复效果
+========================================
+
+启动前后端后，请逐一验证以下功能：
+
+【教师端验证】
+□ 登录教师账号
+□ 点击"图书检索"，输入关键词搜索 → 应正常显示搜索结果
+□ 查看"我的借阅" → 应显示书名、作者、出版社等完整信息
+□ 进入"个人中心" → 应正常显示个人信息，不再报"资源不存在"
+□ 点击"修改密码" → 输入原密码和新密码，应可正常修改
+
+【学生端验证】
+□ 登录学生账号
+□ 浏览图书列表 → 封面图片应正常显示（无封面时显示默认图标）
+□ 查看图书状态 → "可借阅""已借出"标签应正确显示
+□ 进入"个人中心" → 点击"修改密码"应可正常修改
+
+【管理员端验证】
+□ 登录管理员账号
+□ 进入"图书管理" → 点击"编辑"某本图书 → 表单应正常加载
+□ 进入"逾期管理" → 应显示逾期列表，可操作催还/归还
+□ 点击"修改密码" → 应可正常修改
+□ 侧边栏应显示完整菜单（含图书管理、借阅管理等）
+
+
+========================================
+常见问题
+========================================
+
+Q: 构建前端时报错 "npm: command not found"
+A: 需要先安装 Node.js，下载地址 https://nodejs.org
+
+Q: 编译后端时报错 "mvn: command not found"  
+A: 使用项目自带的 mvnw 或 mvnw.cmd 替代 mvn
+
+Q: 覆盖文件后页面没有变化
+A: 请清除浏览器缓存（Ctrl+Shift+Delete），然后刷新页面
+
+Q: 前端启动后页面空白
+A: 检查后端服务是否正常运行，确保 API 地址配置正确
+
+Q: 修改密码时提示"修改失败"
+A: 请确认输入的原密码是否正确，新密码至少6位
+
+
+========================================
+修复文件清单（共43个文件）
+========================================
+
+前端文件（38个）：
+├── src/api/
+│   ├── borrow.js
+│   ├── books.js
+│   └── users.js
+├── src/layout/
+│   └── index.vue
+├── src/router/
+│   └── index.js
+├── src/stores/
+│   └── user.js
+├── src/views/
+│   ├── BorrowApproval.vue
+│   ├── DashboardSimple.vue
+│   ├── PortalBookDetail.vue
+│   ├── PortalBookList.vue
+│   ├── PortalMyBooks.vue
+│   ├── PortalProfile.vue
+│   ├── PortalSearch.vue
+│   ├── StudentPortal.vue
+│   ├── books/
+│   │   ├── BookForm.vue
+│   │   ├── BookList.vue
+│   │   ├── Categories.vue
+│   │   ├── index.vue
+│   │   └── components/
+│   │       ├── BookDetailDialog.vue
+│   │       └── ImportDialog.vue
+│   ├── borrow/
+│   │   ├── BorrowRecords.vue
+│   │   ├── OverdueBooks.vue
+│   │   ├── Reservations.vue
+│   │   ├── index.vue
+│   │   └── components/
+│   │       ├── BorrowDetailDialog.vue
+│   │       ├── QuickBorrowDialog.vue
+│   │       ├── RenewDialog.vue
+│   │       └── ReturnDialog.vue
+│   ├── my-books/
+│   │   ├── BorrowedBooks.vue
+│   │   ├── BorrowHistory.vue
+│   │   ├── ReservedBooks.vue
+│   │   └── index.vue
+│   ├── profile/
+│   │   ├── index.vue
+│   │   └── components/
+│   │       ├── AvatarUploadDialog.vue
+│   │       ├── PasswordChangeDialog.vue
+│   │       └── ProfileEditDialog.vue
+│   └── search/
+│       └── BookSearch.vue
+
+后端文件（5个）：
+└── src/main/java/com/library/
+    ├── controller/
+    │   ├── BookController.java
+    │   ├── BorrowController.java
+    │   └── UserController.java
+    └── service/
+        ├── BookService.java
+        ├── BorrowService.java
+        └── UserService.java
+
+
+

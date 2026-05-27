@@ -1,0 +1,272 @@
+// 导入变量和mixins
+@import './variables.scss';
+@import './mixins.scss';
+
+// 全局基础样式
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: $font-family;
+  font-size: $font-size-base;
+  line-height: 1.6;
+  color: $text-color-primary;
+  background: $background-gradient;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// 清除默认样式
+* {
+  box-sizing: border-box;
+}
+
+// 链接样式
+a {
+  color: $primary-color;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  
+  &:hover {
+    color: $primary-color-light;
+  }
+}
+
+// 滚动条样式
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+  
+  &:hover {
+    background: rgba(0, 0, 0, 0.5);
+  }
+}
+
+// 通用工具类
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.flex { display: flex; }
+.flex-center { 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+}
+.flex-between { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+}
+
+.full-height { height: 100vh; }
+.full-width { width: 100%; }
+
+.mt-10 { margin-top: 10px; }
+.mt-20 { margin-top: 20px; }
+.mt-30 { margin-top: 30px; }
+.mb-10 { margin-bottom: 10px; }
+.mb-20 { margin-bottom: 20px; }
+.mb-30 { margin-bottom: 30px; }
+
+.p-10 { padding: 10px; }
+.p-20 { padding: 20px; }
+.p-30 { padding: 30px; }
+
+// 卡片容器
+.page-container {
+  padding: 20px;
+  min-height: calc(100vh - 60px);
+  
+  @include respond-to(mobile) {
+    padding: 10px;
+  }
+}
+
+.content-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+  }
+  
+  @include respond-to(mobile) {
+    padding: 16px;
+    margin-bottom: 10px;
+  }
+}
+
+// 表格样式增强
+.enhanced-table {
+  .el-table {
+    border-radius: 8px;
+    overflow: hidden;
+    
+    .el-table__header {
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      
+      th {
+        color: white !important;
+        font-weight: 600;
+        background: transparent !important;
+      }
+    }
+    
+    .el-table__row {
+      transition: all 0.3s ease;
+      
+      &:hover {
+        background-color: rgba(102, 126, 234, 0.05) !important;
+      }
+    }
+  }
+}
+
+// 搜索框样式
+.search-container {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+  
+  .el-form-item {
+    margin-bottom: 0;
+  }
+}
+
+// 按钮组样式
+.button-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  
+  @include respond-to(mobile) {
+    flex-direction: column;
+    
+    .el-button {
+      width: 100%;
+    }
+  }
+}
+
+// 统计卡片
+.stat-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 24px;
+  border-radius: 16px;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3);
+  }
+  
+  .stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+  
+  .stat-label {
+    font-size: 1rem;
+    opacity: 0.9;
+  }
+  
+  .stat-icon {
+    font-size: 3rem;
+    opacity: 0.8;
+    margin-bottom: 16px;
+  }
+}
+
+// 加载状态
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  
+  .loading-text {
+    margin-left: 10px;
+    color: $text-color-secondary;
+  }
+}
+
+// 空状态
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  
+  .empty-icon {
+    font-size: 4rem;
+    color: $border-color-light;
+    margin-bottom: 16px;
+  }
+  
+  .empty-text {
+    color: $text-color-secondary;
+    margin-bottom: 20px;
+  }
+}
+
+// 动画类
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.5s ease-out;
+}
+
+.bounce-in {
+  animation: bounceIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-30px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.05); }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+// NProgress 样式调整
+#nprogress {
+  .bar {
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%) !important;
+    height: 3px !important;
+  }
+  
+  .peg {
+    box-shadow: 0 0 10px #667eea, 0 0 5px #667eea !important;
+  }
+}

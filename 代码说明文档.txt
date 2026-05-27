@@ -1,0 +1,467 @@
+========================================================
+  高校图书馆借阅管理系统 - 代码说明文档
+========================================================
+
+【目录】
+一、项目概述
+二、技术栈说明
+三、项目目录结构
+四、数据库设计
+五、后端代码结构说明
+六、前端代码结构说明
+七、核心功能模块说明
+八、接口文档
+
+
+========================================================
+一、项目概述
+========================================================
+
+系统名称：高校图书馆借阅管理系统
+系统类型：B/S 架构（浏览器/服务器），前后端分离
+适用场景：高校图书馆的图书管理、借阅审批、预约管理、数据统计等
+
+系统角色：
+  - 系统管理员(ADMIN)：全局管理权限
+  - 图书管理员(LIBRARIAN)：图书和借阅管理
+  - 教师(TEACHER)：图书借阅（借阅天数60天）
+  - 学生(STUDENT)：图书借阅（借阅天数30天）
+
+
+========================================================
+二、技术栈说明
+========================================================
+
+【后端技术栈】
+┌─────────────────────┬──────────────────────────────────┐
+│ 技术                 │ 说明                              │
+├─────────────────────┼──────────────────────────────────┤
+│ Java 17             │ 编程语言                           │
+│ Spring Boot 2.7.18  │ 后端框架，快速搭建Web应用            │
+│ Spring Security     │ 安全框架，处理认证和授权              │
+│ JWT (jjwt 0.11.5)   │ JSON Web Token，用户登录令牌         │
+│ MyBatis Plus 3.5.5  │ ORM框架，简化数据库操作              │
+│ MySQL 8.0           │ 关系型数据库                        │
+│ Lombok 1.18.30      │ 代码简化工具（自动生成getter/setter） │
+│ Apache POI 5.2.5    │ Excel导入导出                       │
+│ SpringDoc OpenAPI   │ API文档自动生成                      │
+│ Maven               │ 项目构建和依赖管理                    │
+└─────────────────────┴──────────────────────────────────┘
+
+【前端技术栈】
+┌─────────────────────┬──────────────────────────────────┐
+│ 技术                 │ 说明                              │
+├─────────────────────┼──────────────────────────────────┤
+│ Vue 3               │ 前端框架（Composition API）         │
+│ Vite 5              │ 前端构建工具                        │
+│ Vue Router 4        │ 前端路由管理                        │
+│ Pinia               │ 状态管理库（替代Vuex）               │
+│ Element Plus        │ UI组件库                            │
+│ ECharts + vue-echarts│ 数据可视化图表                      │
+│ Axios               │ HTTP请求库                          │
+│ TailwindCSS         │ CSS工具类框架                        │
+│ SCSS                │ CSS预处理器                          │
+│ Day.js              │ 日期时间处理                         │
+│ NProgress           │ 页面加载进度条                       │
+│ Particles.js        │ 登录页粒子动画背景                    │
+└─────────────────────┴──────────────────────────────────┘
+
+
+========================================================
+三、项目目录结构
+========================================================
+
+library-management-system/
+├── backend/                        # 后端项目（Spring Boot）
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/com/library/   # Java源代码
+│   │   │   │   ├── config/         # 配置类
+│   │   │   │   ├── controller/     # 控制器（处理HTTP请求）
+│   │   │   │   ├── dto/            # 数据传输对象
+│   │   │   │   ├── entity/         # 实体类（对应数据库表）
+│   │   │   │   ├── filter/         # 过滤器（JWT认证）
+│   │   │   │   ├── mapper/         # MyBatis映射接口
+│   │   │   │   ├── service/        # 服务层（业务逻辑）
+│   │   │   │   │   └── impl/       # 服务实现类
+│   │   │   │   └── util/           # 工具类
+│   │   │   └── resources/          # 配置文件
+│   │   │       ├── mapper/         # MyBatis XML映射文件
+│   │   │       ├── application.yml # 主配置文件
+│   │   │       ├── application-dev.yml  # 开发环境配置
+│   │   │       └── application-prod.yml # 生产环境配置
+│   │   └── test/                   # 测试代码
+│   └── pom.xml                     # Maven依赖配置
+│
+├── frontend/                       # 前端项目（Vue 3）
+│   ├── src/
+│   │   ├── api/                    # API请求封装
+│   │   ├── assets/                 # 静态资源
+│   │   ├── components/             # 公共组件
+│   │   ├── layout/                 # 布局组件
+│   │   ├── router/                 # 路由配置
+│   │   ├── stores/                 # Pinia状态管理
+│   │   ├── styles/                 # 全局样式
+│   │   ├── utils/                  # 工具函数
+│   │   ├── views/                  # 页面组件
+│   │   │   ├── books/              # 图书管理页面
+│   │   │   ├── borrow/             # 借阅管理页面
+│   │   │   ├── dashboard/          # 仪表盘页面
+│   │   │   ├── my-books/           # 我的借阅页面
+│   │   │   ├── profile/            # 个人中心页面
+│   │   │   ├── search/             # 搜索页面
+│   │   │   ├── statistics/         # 统计分析页面
+│   │   │   └── users/              # 用户管理页面
+│   │   ├── App.vue                 # 根组件
+│   │   └── main.js                 # 入口文件
+│   ├── package.json                # 前端依赖配置
+│   └── vite.config.js              # Vite构建配置
+│
+├── database/                       # 数据库脚本
+│   └── init_database.sql           # 数据库初始化脚本
+│
+└── docs/                           # 项目文档
+
+
+========================================================
+四、数据库设计
+========================================================
+
+数据库名：library_management
+字符集：utf8mb4
+排序规则：utf8mb4_unicode_ci
+
+【数据表说明】
+┌──────────────────────┬──────────────────────────────┐
+│ 表名                  │ 说明                          │
+├──────────────────────┼──────────────────────────────┤
+│ sys_user             │ 用户表（管理员/教师/学生）       │
+│ book                 │ 图书表                         │
+│ book_category        │ 图书分类表（中图法分类）         │
+│ borrow_record        │ 借阅记录表                      │
+│ reservation_record   │ 预约记录表                      │
+│ sys_config           │ 系统配置表                      │
+│ sys_log              │ 操作日志表                      │
+│ notification         │ 通知消息表                      │
+└──────────────────────┴──────────────────────────────┘
+
+【核心表字段说明】
+
+1. sys_user（用户表）
+   - id：用户ID（自增主键）
+   - username：用户名（唯一）
+   - password：密码（BCrypt加密存储）
+   - email：邮箱（唯一）
+   - real_name：真实姓名
+   - student_id：学号/工号
+   - role：角色（ADMIN/LIBRARIAN/TEACHER/STUDENT）
+   - status：状态（0禁用/1启用）
+   - max_borrow_books：最大借阅数量（默认5）
+   - borrow_days：借阅天数（默认30）
+   - deleted：逻辑删除标记
+
+2. book（图书表）
+   - id：图书ID（自增主键）
+   - isbn：ISBN号（唯一）
+   - title：书名
+   - author：作者
+   - publisher：出版社
+   - category_id：分类ID（外键关联book_category）
+   - total_quantity：总数量
+   - available_quantity：可借数量
+   - borrowed_quantity：已借数量
+   - cover_url：封面图片URL
+   - status：状态（0下架/1正常/2维护中）
+
+3. borrow_record（借阅记录表）
+   - id：记录ID
+   - user_id：用户ID（外键关联sys_user）
+   - book_id：图书ID（外键关联book）
+   - borrow_date：借阅日期
+   - due_date：应还日期
+   - return_date：实际归还日期
+   - status：状态（PENDING/BORROWED/RETURNED/OVERDUE/REJECTED/LOST）
+   - fine_amount：罚金金额
+   - renew_times：续借次数
+
+【数据库触发器】
+   - tr_borrow_insert：借阅时自动减少图书可借数量
+   - tr_borrow_update：归还时自动增加图书可借数量
+
+【数据库视图】
+   - v_borrow_statistics：按日期统计借阅数据
+   - v_popular_books：热门图书排行
+
+
+========================================================
+五、后端代码结构说明
+========================================================
+
+【1. 配置类 (config/)】
+
+  CorsConfig.java        - 跨域配置，允许前端 localhost:3000 访问后端
+  SecurityConfig.java    - Spring Security安全配置，定义接口访问权限
+  JwtConfig.java         - JWT配置，设置密钥和过期时间
+  MyBatisPlusConfig.java - MyBatis Plus配置，分页插件等
+  GlobalExceptionHandler.java - 全局异常处理，统一返回错误格式
+
+【2. 控制器 (controller/)】
+
+  AuthController.java         - 认证控制器：登录、注册、刷新Token
+  BookController.java         - 图书管理：增删改查、导入导出
+  BookCategoryController.java - 图书分类管理
+  BorrowController.java       - 借阅管理：借阅、归还、续借、审批
+  ReservationController.java  - 预约管理：预约、取消
+  UserController.java         - 用户管理：增删改查、角色分配
+  StatisticsController.java   - 统计分析：借阅统计、热门图书
+  SystemController.java       - 系统管理：配置、日志
+  PortalController.java       - 门户接口：面向学生/教师的公开接口
+  TestController.java         - 测试接口
+
+【3. 实体类 (entity/)】
+
+  User.java              - 用户实体，对应sys_user表
+  Book.java              - 图书实体，对应book表
+  BookCategory.java      - 图书分类实体
+  BorrowRecord.java      - 借阅记录实体
+  ReservationRecord.java - 预约记录实体
+
+【4. DTO数据传输对象 (dto/)】
+
+  ApiResponse.java      - 统一API响应格式（code/message/data）
+  LoginRequest.java     - 登录请求参数
+  RegisterRequest.java  - 注册请求参数
+  BookDto.java          - 图书数据传输对象
+  BookSearchRequest.java - 图书搜索条件
+  BorrowRequest.java    - 借阅请求参数
+  BorrowSearchRequest.java - 借阅搜索条件
+  RenewRequest.java     - 续借请求参数
+  ReturnRequest.java    - 归还请求参数
+  ReservationRequest.java - 预约请求参数
+  StatisticsDto.java    - 统计数据DTO
+  CategoryDto.java      - 分类数据DTO
+  SystemDto.java        - 系统配置DTO
+
+【5. 服务层 (service/)】
+
+  UserService.java          - 用户业务逻辑接口
+  BookService.java          - 图书业务逻辑接口
+  BookCategoryService.java  - 分类业务逻辑接口
+  BorrowService.java        - 借阅业务逻辑接口
+  ReservationService.java   - 预约业务逻辑接口
+  StatisticsService.java    - 统计业务逻辑接口
+  SystemService.java        - 系统配置业务逻辑接口
+
+  impl/ 目录下为各接口的实现类
+
+【6. 数据访问层 (mapper/)】
+
+  UserMapper.java              - 用户数据访问接口
+  BookMapper.java              - 图书数据访问接口
+  BookCategoryMapper.java      - 分类数据访问接口
+  BorrowRecordMapper.java      - 借阅记录数据访问接口
+  ReservationRecordMapper.java - 预约记录数据访问接口
+
+【7. 过滤器 (filter/)】
+
+  JwtAuthenticationFilter.java - JWT认证过滤器
+    每次请求时从Header中提取JWT Token，验证后将用户信息存入SecurityContext
+
+【8. 工具类 (util/)】
+
+  SecurityUtils.java - 安全工具类，获取当前登录用户信息
+
+
+========================================================
+六、前端代码结构说明
+========================================================
+
+【1. API请求封装 (api/)】
+
+  request.js     - Axios实例配置，拦截器（自动携带Token、错误处理）
+  auth.js        - 认证相关API（登录、注册、刷新Token）
+  books.js       - 图书相关API（增删改查、搜索、导入导出）
+  borrow.js      - 借阅相关API（借阅、归还、续借、审批）
+  users.js       - 用户管理API
+  statistics.js  - 统计分析API
+  portal.js      - 门户公开API
+
+【2. 路由配置 (router/)】
+
+  index.js - Vue Router路由配置
+    定义所有页面路径和访问权限
+    路由守卫：未登录自动跳转登录页，根据角色控制可访问页面
+
+【3. 状态管理 (stores/)】
+
+  user.js - Pinia用户状态管理
+    存储当前登录用户信息、Token
+    提供登录、登出、刷新用户信息等方法
+
+【4. 页面组件 (views/)】
+
+  Login.vue              - 登录页（带粒子动画背景）
+  404.vue                - 404页面
+
+  dashboard/             - 仪表盘
+    AdminDashboard.vue   - 管理员仪表盘（全局统计概览）
+    StudentDashboard.vue - 学生仪表盘（借阅情况）
+    TeacherDashboard.vue - 教师仪表盘
+
+  books/                 - 图书管理（管理员/图书管理员）
+    BookList.vue         - 图书列表（搜索、筛选、分页）
+    BookForm.vue         - 图书编辑表单
+    Categories.vue       - 分类管理
+    components/
+      BookDetailDialog.vue - 图书详情弹窗
+      ImportDialog.vue   - Excel批量导入弹窗
+
+  borrow/                - 借阅管理（管理员/图书管理员）
+    BorrowRecords.vue    - 借阅记录列表
+    OverdueBooks.vue     - 逾期图书管理
+    Reservations.vue     - 预约管理
+    components/
+      BorrowDetailDialog.vue - 借阅详情弹窗
+      QuickBorrowDialog.vue  - 快速借阅弹窗
+      RenewDialog.vue    - 续借弹窗
+      ReturnDialog.vue   - 归还弹窗
+
+  my-books/              - 我的借阅（学生/教师）
+    BorrowedBooks.vue    - 当前借阅
+    BorrowHistory.vue    - 借阅历史
+    ReservedBooks.vue    - 我的预约
+
+  search/                - 图书搜索
+    BookSearch.vue       - 搜索页面
+
+  users/                 - 用户管理（管理员）
+    UserList.vue         - 用户列表
+    UserPermissions.vue  - 权限管理
+    UserStatistics.vue   - 用户统计
+
+  statistics/            - 统计分析
+    Overview.vue         - 总览
+    BookStatistics.vue   - 图书统计
+    UserStatistics.vue   - 用户统计
+
+  profile/               - 个人中心
+    index.vue            - 个人信息页面
+    components/
+      ProfileEditDialog.vue     - 编辑个人信息
+      PasswordChangeDialog.vue  - 修改密码
+      AvatarUploadDialog.vue    - 头像上传
+
+  StudentPortal.vue      - 学生门户首页
+  PortalBookList.vue     - 门户图书列表
+  PortalBookDetail.vue   - 门户图书详情
+  PortalMyBooks.vue      - 门户我的借阅
+  PortalProfile.vue      - 门户个人中心
+  PortalSearch.vue       - 门户搜索
+
+【5. 布局组件 (layout/)】
+
+  index.vue - 管理后台布局（侧边栏 + 顶栏 + 内容区域）
+
+【6. 样式 (styles/)】
+
+  variables.scss - SCSS全局变量（颜色、尺寸等）
+
+
+========================================================
+七、核心功能模块说明
+========================================================
+
+【1. 用户认证与授权】
+   - 登录时后端验证用户名密码，成功后生成JWT Token返回
+   - 前端将Token存储在localStorage中
+   - 每次API请求通过Axios拦截器自动在Header中携带Token
+   - 后端JwtAuthenticationFilter验证Token有效性
+   - Spring Security按角色控制接口访问权限
+
+【2. 图书管理】
+   - 图书的增删改查，支持按书名、作者、ISBN、分类等多条件搜索
+   - 图书分类基于中图法（Chinese Library Classification）
+   - 支持Excel批量导入图书（Apache POI）
+   - 图书数量自动管理（总量、可借量、已借量）
+
+【3. 借阅管理】
+   - 借阅流程：申请 → 审批 → 借阅中 → 归还
+   - 支持借阅审批（管理员/图书管理员审批）
+   - 续借功能：最多续借2次，每次延长15天
+   - 逾期管理：自动计算逾期天数和罚金（每天1元）
+   - 数据库触发器自动更新图书可借数量
+
+【4. 预约管理】
+   - 图书不可借时可预约
+   - 预约有效期3天，到期自动失效
+   - 预约的图书归还后优先通知预约用户
+
+【5. 统计分析】
+   - 借阅趋势分析（ECharts折线图）
+   - 热门图书排行（ECharts柱状图）
+   - 分类借阅占比（ECharts饼图）
+   - 用户借阅统计
+
+【6. 系统管理】
+   - 系统参数配置（借阅天数、罚金金额等）
+   - 操作日志记录
+   - 通知消息管理
+
+
+========================================================
+八、接口文档
+========================================================
+
+启动后端后可访问 Swagger API 文档：
+  http://localhost:8080/api/swagger-ui.html
+
+【主要接口列表】
+
+认证相关：
+  POST /api/auth/login        - 用户登录
+  POST /api/auth/register     - 用户注册
+  POST /api/auth/refresh      - 刷新Token
+  GET  /api/auth/info         - 获取当前用户信息
+
+图书管理：
+  GET    /api/books            - 图书列表（分页）
+  GET    /api/books/{id}       - 图书详情
+  POST   /api/books            - 新增图书
+  PUT    /api/books/{id}       - 修改图书
+  DELETE /api/books/{id}       - 删除图书
+  POST   /api/books/import     - Excel导入图书
+
+分类管理：
+  GET    /api/categories       - 分类列表
+  POST   /api/categories       - 新增分类
+  PUT    /api/categories/{id}  - 修改分类
+  DELETE /api/categories/{id}  - 删除分类
+
+借阅管理：
+  GET    /api/borrows          - 借阅记录列表
+  POST   /api/borrows          - 申请借阅
+  PUT    /api/borrows/{id}/approve  - 审批借阅
+  PUT    /api/borrows/{id}/return   - 归还图书
+  PUT    /api/borrows/{id}/renew    - 续借图书
+
+预约管理：
+  GET    /api/reservations     - 预约列表
+  POST   /api/reservations     - 新增预约
+  DELETE /api/reservations/{id} - 取消预约
+
+用户管理：
+  GET    /api/users            - 用户列表
+  POST   /api/users            - 新增用户
+  PUT    /api/users/{id}       - 修改用户
+  DELETE /api/users/{id}       - 删除用户
+
+统计分析：
+  GET    /api/statistics/overview    - 总览数据
+  GET    /api/statistics/borrow      - 借阅统计
+  GET    /api/statistics/books       - 图书统计
+  GET    /api/statistics/users       - 用户统计
+
+
+========================================================
+  代码说明文档结束
+========================================================

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="380" viewBox="0 0 280 380">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#784212;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#a0522d;stop-opacity:1"/>
+    </linearGradient>
+  </defs>
+  <rect width="280" height="380" rx="4" fill="url(#bg)"/>
+  <rect x="0" y="0" width="18" height="380" rx="4" fill="#784212" opacity="0.8"/>
+  <rect x="30" y="30" width="220" height="3" fill="#f1c40f" opacity="0.8"/>
+  <rect x="30" y="340" width="220" height="3" fill="#f1c40f" opacity="0.8"/>
+  <text x="140" y="55" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#ecf0f1" opacity="0.5">ORDINARY WORLD</text>
+  <text x="140" y="200" text-anchor="middle" font-family="SimHei,Microsoft YaHei,sans-serif" font-size="20" font-weight="bold" fill="#ecf0f1">平凡的世界</text>
+  <text x="140" y="228" text-anchor="middle" font-family="SimHei,Microsoft YaHei,sans-serif" font-size="12" fill="#ecf0f1" opacity="0.85"></text>
+  <text x="140" y="280" text-anchor="middle" font-family="SimHei,Microsoft YaHei,sans-serif" font-size="12" fill="#f1c40f">路遥</text>
+  <text x="140" y="305" text-anchor="middle" font-family="SimHei,Microsoft YaHei,sans-serif" font-size="10" fill="#ecf0f1" opacity="0.6">人民文学出版社</text>
+</svg>
